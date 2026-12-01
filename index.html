@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoLi's Boodschappenlijstje — Demo</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Weekmenu instellingen">
+        <div class="brand-lockup">
+          <span class="brand-logo demo-logo" aria-hidden="true">RoLi</span>
+          <div>
+            <p class="eyebrow">Voorraadgericht weekmenu</p>
+            <h1>RoLi's Boodschappenlijstje</h1>
+          </div>
+        </div>
+        <button class="ghost-button" id="settingsToggle" type="button" aria-expanded="false">
+          Instellingen
+        </button>
+      </section>
+
+      <section class="demo-notice" aria-label="Demoversie">
+        <strong>Demoversie · fictieve gegevens</strong>
+        <p>Probeer het weekmenu en de boodschappenlijst. Er is geen verbinding met persoonlijke gegevens. Opslaan is uitgeschakeld; bij herladen begin je opnieuw.</p>
+        <button id="resetDemo" class="secondary-button" type="button">Demo opnieuw starten</button>
+      </section>
+      <section class="settings-panel" id="settingsPanel" hidden>
+        <p>Deze demo gebruikt uitsluitend acht ingebouwde voorbeeldgerechten. Je kunt geen databron koppelen en er wordt niets bewaard.</p>
+      </section>
+
+      <section class="workspace">
+        <aside class="planner-panel" aria-label="Voorkeuren">
+          <h2>Voorkeuren</h2>
+          <div class="field-row">
+            <label>
+              Eters
+              <input id="servings" type="number" min="1" max="12" value="2">
+            </label>
+            <label>
+              Dagen
+              <input id="daysCount" type="number" min="3" max="14" value="7">
+            </label>
+          </div>
+          <label>
+            Gewenste kooktijd
+            <select id="cookTime">
+              <option value="gemiddeld">Gemiddeld</option>
+              <option value="snel">Veel snelle gerechten</option>
+              <option value="rustig">Mag wat langer duren</option>
+            </select>
+          </label>
+
+          <div class="standard-products">
+            <div class="section-title">
+              <h3>Standaard producten</h3>
+              <button class="text-button" id="selectAllStandard" type="button">Alles toevoegen</button>
+            </div>
+            <div id="standardProducts" class="chips" aria-label="Standaard producten"></div>
+          </div>
+
+          <button id="generatePlan" class="primary-button" type="button">Genereer opnieuw</button>
+          <p id="sourceStatus" class="status">Voorbeeldgerechten worden geladen...</p>
+        </aside>
+
+        <section class="results" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Planning</p>
+              <h2>Deze week</h2>
+              <p class="hint plan-hint">Klik op een gerecht om die dag vast te zetten en de ingrediënten toe te voegen.</p>
+            </div>
+            <div class="result-actions">
+              <button id="savePlan" class="primary-button compact-button" type="button">Opslaan (uitgeschakeld)</button>
+              <button id="copyList" class="secondary-button" type="button">Naar klembord</button>
+            </div>
+          </div>
+
+          <div id="weekPlan" class="week-grid"></div>
+          <div class="history-actions">
+            <p id="historyStatus" class="hint">Opslaan en persoonlijke historie zijn niet beschikbaar in deze demo.</p>
+          </div>
+
+          <div class="shopping-layout">
+            <section>
+              <div class="section-title">
+                <h3>Boodschappenlijst</h3>
+                <span id="itemCount" class="count-pill">0 items</span>
+              </div>
+              <textarea id="shoppingList" readonly spellcheck="false"></textarea>
+              <button id="copyListBottom" class="primary-button compact-button" type="button">Naar klembord</button>
+            </section>
+            <section>
+              <h3>Check thuis</h3>
+              <p class="hint">Klik producten aan om ze alsnog aan de boodschappenlijst toe te voegen.</p>
+              <div id="checkHome" class="chips"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
